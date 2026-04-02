@@ -29,6 +29,36 @@ const moveChild = function () {
     }
     }
 moveChild();
-  
+
+
+// Home work #2-lesson 
+const seconds = document.getElementById("seconds");
+const startBtn = document.getElementById("start");
+const stopBtn = document.getElementById("stop");
+const resetBtn = document.getElementById("reset");
+
+let count = 0;
+let timer = null;
+
+startBtn.onclick = function () {
+  if (timer !== null) return;
+
+  timer = setInterval(function () {
+    count++;
+    seconds.innerText = count;
+  }, 800);
+};
+
+stopBtn.onclick = function () {
+  clearInterval(timer);
+  timer = null;
+};
+
+resetBtn.onclick = function () {
+  clearInterval(timer);
+  timer = null;
+  count = 0;
+  seconds.innerText = count;
+};
 
 
