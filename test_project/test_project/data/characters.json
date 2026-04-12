@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Harry Potter",
+    "age": 17,
+    "person_photo": "https://klike.net/uploads/posts/2021-12/1639723689_2.jpg"
+  },
+  {
+    "name": "Adele",
+    "age": 37,
+    "person_photo": "https://pbs.twimg.com/profile_images/1817707386024386560/ZN0u4tAt_400x400.jpg"
+  },
+  {
+    "name": "Angelina Jolie",
+    "age": 50,
+    "person_photo": "https://avatarfiles.alphacoders.com/880/88081.jpg"
+  }
+]

@@ -64,7 +64,7 @@ tabsParent.addEventListener('click', (event) => {
 }) */
 
 // с делегированием 
-const tabBlocks = document.querySelectorAll('.tab_content_block');
+/* const tabBlocks = document.querySelectorAll('.tab_content_block');
 const tabs = document.querySelectorAll('.tab_content_item');
 const tabsParent = document.querySelector('.tab_content_items');
 
@@ -87,11 +87,11 @@ tabsParent.addEventListener('click', (event) => {
 
   const index = [...tabs].indexOf(clickedTab);
   toggleBlock(index)
-}) 
+})  */
 
 // Сделать слайдер автоматическим, чтобы срабатывала каждые 5 секунд или на ваше усмотрение
 
-let currentIndex = 0;
+/* let currentIndex = 0;
 
 const autoSlider = () => {
   currentIndex++;
@@ -104,16 +104,17 @@ const autoSlider = () => {
 };
 
 setInterval(autoSlider, 3000); 
+ */
 
 
 
 
 
-
-/* const usdInput = document.querySelector('#usd')
-const somInput = document.querySelector('#som')
-
-somInput.oninput = () => {
+/* const usdInput = document.querySelector('#usd');
+const somInput = document.querySelector('#som');
+const error = document.querySelector('#error');
+ */
+/* somInput.oninput = () => {
   const request = new XMLHttpRequest();
   request.open('GET', '../data/converter.json')
   request.setRequestHeader('Content-Type', 'application/json');
@@ -121,11 +122,62 @@ somInput.oninput = () => {
   request.onload = () => {
     const data = JSON.parse(request.response);
     const usdValue = data.usd;
-    somInput.value = (usdInput.value / usdValue).toFixed(2)
+    usdInput.value = (somInput.value / usdValue).toFixed(2)
   }
 }
+usdInput.oninput = () => {
+  const request = new XMLHttpRequest();
+  request.open('GET', '../data/converter.json')
+  request.setRequestHeader('Content-Type', 'application/json');
+  request.send();
+  request.onload = () => {
+    const data = JSON.parse(request.response);
+    const somValue = data.usd;
+    somInput.value = (usdInput.value * somValue).toFixed(2)
+  }
+} */
 
-const converter = (element, otherElement) => {
+/* const converter = (element, otherElement) => {
+  element.oninput = () => {
+    const request = new XMLHttpRequest()
+    request.open('GET', '../data/converter.json');
+    request.setRequestHeader('Content-Type', 'application/json')
+    request.send()
+    request.onload = () => {
+      if (request.status >= 200 && request.status < 300){
+        const data = JSON.parse(request.response)
+        const usdValue = data.usd
+        if (element.value == ''){
+        otherElement.value = '';
+        return;
+        } if (element.id === 'som'){
+        otherElement.value = (element.value / usdValue).toFixed(2)
+        }else if (element.id === 'usd'){
+        otherElement.value = (element.value * usdValue).toFixed(2)
+        }
+      }
+      else{
+        error.style.color = 'red';
+        error.style.fontSize = '24px';
+        error.innerHTML = 'Прозошла ошибка на сервере'
+      }
+    }
+  }
+}  
+
+converter(somInput, usdInput);
+converter(usdInput, somInput); */
+
+
+// 5 урок -> домашнее задание
+
+const usdInput = document.querySelector('#usd');
+const somInput = document.querySelector('#som');
+const error = document.querySelector('#error');
+const eurInput = document.querySelector('#eur');
+
+
+const converter = (element) => {
   element.oninput = () => {
     const request = new XMLHttpRequest();
     request.open('GET', '../data/converter.json');
@@ -133,8 +185,41 @@ const converter = (element, otherElement) => {
     request.send();
 
     request.onload = () => {
-      const data = JSON.parse(request.response);
-      const usdValue
-    }
-  }
-} */
+      if (request.status >= 200 && request.status < 300) {
+        const data = JSON.parse(request.response);
+        const usdValue = data.usd;
+        const eurValue = data.eur;
+
+        if (element.value === '') {
+          somInput.value = '';
+          usdInput.value = '';
+          eurInput.value = '';
+          return;
+        }
+
+        if (element.id === 'som') {
+          usdInput.value = (element.value / usdValue).toFixed(2);
+          eurInput.value = (element.value / eurValue).toFixed(2);
+        } else if (element.id === 'usd') {
+          somInput.value = (element.value * usdValue).toFixed(2);
+          eurInput.value = ((element.value * usdValue) / eurValue).toFixed(2);
+        } else if (element.id === 'eur') {
+          somInput.value = (element.value * eurValue).toFixed(2);
+          usdInput.value = ((element.value * eurValue) / usdValue).toFixed(2);
+        }
+      } else {
+        error.style.color = 'red';
+        error.style.fontSize = '24px';
+        error.innerHTML = 'Произошла ошибка на сервере';
+      }
+    };
+  };
+};
+
+converter(somInput);
+converter(usdInput);
+converter(eurInput);
+
+
+
+

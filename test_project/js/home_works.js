@@ -148,6 +148,13 @@ request1.addEventListener("load", () => {
 });
 
 
+// УРОК 4 конвертор
+
+const usdInput = document.querySelector('#usd');
+const somInput = document.querySelector('#som');
+
+
+
 
 
 
