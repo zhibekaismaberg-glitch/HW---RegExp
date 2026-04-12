@@ -224,6 +224,12 @@
 
 .character-photo img {
     width: 100%;
-    height: 100%;
+    height: 80%;
     object-fit: cover;
+}
+.character-photo p {
+    color: white;
+}
+.character-photo h4 {
+    font-size: 18px;
 }

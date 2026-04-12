@@ -24,11 +24,18 @@ const regex = /^\+996 \d{3} \d{2}-\d{2}-\d{2}$/; */
   }
 }); */
 
+
+
+
+
+
+// Урок 3 слайды 
+
 /* const tabBlocks = document.querySelectorAll('.tab_content_block');
 const tabs = document.querySelectorAll('.tab_content_item');
-const tabsParent = document.querySelector('.tab_content_items'); */
+const tabsParent = document.querySelector('.tab_content_items');
 
-/* const hideBlocks = () => {
+const hideBlocks = () => {
   tabBlocks.forEach((block) => {
     block.style.display = 'none'
   })
@@ -49,6 +56,7 @@ tabsParent.addEventListener('click', (event) => {
   if (event.target.tagName.toLowerCase() == 'button'){
     tabs.forEach((item, index) => {
       if (event.target == item){
+        hideBlocks()
         showBlock(index)
       }
     })
@@ -63,6 +71,12 @@ const tabsParent = document.querySelector('.tab_content_items');
 const toggleBlock = (index = 0) => {
   tabBlocks.forEach((block, i) => block.classList.toggle('active', i == index ));
   tabs.forEach((tab, i) => tab.classList.toggle('active', i == index ))
+  tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => {
+    currentIndex = index; 
+    toggleBlock(currentIndex);
+  });
+});
 }
 
 toggleBlock()
@@ -75,7 +89,7 @@ tabsParent.addEventListener('click', (event) => {
   toggleBlock(index)
 }) 
 
-// home works
+// Сделать слайдер автоматическим, чтобы срабатывала каждые 5 секунд или на ваше усмотрение
 
 let currentIndex = 0;
 
@@ -89,4 +103,38 @@ const autoSlider = () => {
   toggleBlock(currentIndex);
 };
 
-setInterval(autoSlider, 3000);
+setInterval(autoSlider, 3000); 
+
+
+
+
+
+
+/* const usdInput = document.querySelector('#usd')
+const somInput = document.querySelector('#som')
+
+somInput.oninput = () => {
+  const request = new XMLHttpRequest();
+  request.open('GET', '../data/converter.json')
+  request.setRequestHeader('Content-Type', 'application/json');
+  request.send();
+  request.onload = () => {
+    const data = JSON.parse(request.response);
+    const usdValue = data.usd;
+    somInput.value = (usdInput.value / usdValue).toFixed(2)
+  }
+}
+
+const converter = (element, otherElement) => {
+  element.oninput = () => {
+    const request = new XMLHttpRequest();
+    request.open('GET', '../data/converter.json');
+    request.setRequestHeader('Content-Type', 'application/json');
+    request.send();
+
+    request.onload = () => {
+      const data = JSON.parse(request.response);
+      const usdValue
+    }
+  }
+} */

@@ -1,5 +1,5 @@
 // Home work #1
-const gmailInput = document.getElementById("gmail_input");
+/* const gmailInput = document.getElementById("gmail_input");
 const gmailButton = document.getElementById("gmail_button");
 const gmailResult = document.getElementById("gmail_result");
 
@@ -13,7 +13,7 @@ gmailButton.onclick = function () {
     } else {
         gmailResult.innerText = "Invalid gmail";
     }
-};
+}; */
 
 // #2
 /* const child = document.querySelector(".child_block");
@@ -33,7 +33,7 @@ moveChild(); */
 
 // Home work #2-lesson 
 // #1
-const child = document.querySelector(".child_block");
+/* const child = document.querySelector(".child_block");
 const parent = document.querySelector(".parent_block");
 
 let positionX = 0;
@@ -69,10 +69,10 @@ const moveChild = function () {
 };
 
 moveChild();
-
+ */
 // #2
 
-const seconds = document.getElementById("seconds");
+/* const seconds = document.getElementById("seconds");
 const startBtn = document.getElementById("start");
 const stopBtn = document.getElementById("stop");
 const resetBtn = document.getElementById("reset");
@@ -100,5 +100,58 @@ resetBtn.onclick = function () {
   count = 0;
   seconds.innerText = count;
 };
+  */
+
+// 4.1
+
+const charactersContainer = document.querySelector('.characters-list');
+
+console.log(charactersContainer);
+
+
+const request = new XMLHttpRequest();
+request.open('GET', '../data/characters.json');
+request.setRequestHeader('Content-Type', 'application/json');
+request.send()
+
+request.addEventListener('load', () => {
+  const characters = JSON.parse(request.responseText);
+
+  characters.forEach(character => {
+    const characterElement = document.createElement('div')
+    characterElement.classList.add('character-card');
+
+    characterElement.innerHTML = `
+    <div class="character-photo">
+      <img src="${character.person_photo}" alt="${character.name}/>"
+    </div>
+    <h4>${character.name}</h4>
+    <p>Age: ${character.age}</p>
+    ;`
+
+    charactersContainer.appendChild(characterElement);
+  })
+})
+
+// 4.2
+
+const request1 = new XMLHttpRequest();
+
+request1.open("GET", "../data/bio.json");
+request1.setRequestHeader("Content-Type", "application/json");
+request1.send();
+
+request1.addEventListener("load", () => {
+    const data = JSON.parse(request1.responseText);
+
+    console.log(data);
+});
+
+
+
+
+
+
+
 
 
