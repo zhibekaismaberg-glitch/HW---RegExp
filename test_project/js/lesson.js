@@ -171,7 +171,7 @@ converter(usdInput, somInput); */
 
 // 5 урок -> домашнее задание
 
-const usdInput = document.querySelector('#usd');
+/* const usdInput = document.querySelector('#usd');
 const somInput = document.querySelector('#som');
 const error = document.querySelector('#error');
 const eurInput = document.querySelector('#eur');
@@ -219,7 +219,102 @@ const converter = (element) => {
 converter(somInput);
 converter(usdInput);
 converter(eurInput);
+ */
+
+/* const btnNext = document.querySelector('#btn-next');
+const card = document.querySelector('.card')
+
+let numberCard = 198;
+
+btnNext.addEventListener('click', () => {
+  numberCard++;
+  fetch(`https://jsonplaceholder.typicode.com/todos/${numberCard}`)
+  .then(response => {
+    if(!response.ok){
+      card.innerHTML = `
+      <p>Произошла непредвиденная ошибка</p>
+      `;
+      return;
+    };
+    return response.json()
+  })
+  .then(({id, title, completed}) => {
+    const color = completed ? 'green' : 'red';
+    card.style.borderColor = color 
+    card.innerHTML = `
+    <p>ID: ${id}</p>
+    <p>${title}</p>
+    <p style="color:${color}">${completed ? 'Выполнен' : 'В процессе'}
+    `
+  })
+}) */
+
+// 1.
+
+const btnPrev = document.querySelector('#btn-prev');
+const btnNext = document.querySelector('#btn-next');
+const card = document.querySelector('.card');
+
+let numberCard = 1;
+
+const getTodo = (id) => {
+  fetch(`https://jsonplaceholder.typicode.com/todos/${id}`)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Ошибка запроса');
+      }
+      return response.json();
+    })
+    .then((data) => {
+      const color = data.completed ? 'green' : 'red';
+
+      card.style.borderColor = color;
+      card.innerHTML = `
+        <p>ID: ${data.id}</p>
+        <p>${data.title}</p>
+        <p style="color: ${color}">
+          ${data.completed ? 'Выполнен' : 'В процессе'}
+        </p>
+      `;
+    })
+    .catch(() => {
+      card.innerHTML = `<p>Произошла ошибка</p>`;
+    });
+};
+
+btnNext.addEventListener('click', () => {
+  numberCard++;
+
+  if (numberCard > 200) {
+    numberCard = 1;
+  }
+
+  getTodo(numberCard);
+});
+
+btnPrev.addEventListener('click', () => {
+  numberCard--;
+
+  if (numberCard < 1) {
+    numberCard = 200;
+  }
+
+  getTodo(numberCard);
+});
+getTodo(numberCard);  
 
 
+// 2. 
 
-
+fetch('https://jsonplaceholder.typicode.com/albums')
+  .then((response) => {
+    return response.json();
+  })
+  .then((data) => {
+    data.forEach(({ id, title }) => {
+      console.log(`ID: ${id}, Title: ${title}`);
+    });
+  })
+  .catch(() => {
+    console.log('Ошибка');
+  });
